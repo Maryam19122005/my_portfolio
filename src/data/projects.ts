@@ -1,0 +1,170 @@
+export type Project = {
+  slug: string;
+  index: string;
+  name: string;
+  tagline: string;
+  description: string;
+  achievements: string[];
+  stack: string[];
+  status: "Live" | "Prototype";
+  year: string;
+  links: {
+    repo?: string;
+    demo?: string;
+  };
+  /**
+   * Only projects with a live, deployed demo (VitalWatch, StudySwap) carry
+   * screenshots. Every other project intentionally has no `images` field —
+   * per design direction, text-only projects never get placeholder art.
+   */
+  images?: { src: string; alt: string }[];
+};
+
+/**
+ * VitalWatch is the flagship project — rendered in its own large showcase
+ * section (see featured-project.tsx), not in the grid below.
+ */
+export const featuredProject = {
+  slug: "vitalwatch",
+  name: "VitalWatch",
+  tagline: "AI-powered early sepsis detection for ICU patients — a production-grade MLOps pipeline, not a notebook demo.",
+  description:
+    "VitalWatch is an end-to-end machine learning system that predicts sepsis risk from ICU vitals, trained on more than 790,000 real ICU patient records. It was built to demonstrate production MLOps practice: trained models served through a REST API, containerized for reproducible deployment, backed by a real database, and shipped through an automated CI/CD pipeline.",
+  stats: [
+    { label: "ICU records processed", value: "790,000+" },
+    { label: "ML models in production", value: "6" },
+    { label: "Inference latency", value: "<100ms" },
+    { label: "Deployment", value: "Docker" },
+  ],
+  stack: [
+    "Python",
+    "Scikit-learn",
+    "FastAPI",
+    "Docker",
+    "PostgreSQL",
+    "GitHub Actions",
+  ],
+  features: [
+    "Trained and served a sepsis-risk prediction pipeline on 790,000+ ICU patient records.",
+    "Built REST APIs with FastAPI to serve trained ML models for real-time prediction.",
+    "Automated testing and CI/CD workflows with GitHub Actions, containerized with Docker.",
+    "Integrated PostgreSQL for data management, deployed for live online inference on Render.",
+    "Clinical dashboard exposes 6 active ML models across 7 task types — classification, regression, and clustering — with sub-100ms inference latency.",
+  ],
+  challenges:
+    "The hardest part wasn't training the model — it was treating this as a production system instead of a research script. That meant handling a large, real-world ICU dataset, designing an API contract another service could actually consume, containerizing the app so it runs the same way everywhere, and wiring up automated tests and CI/CD so a deploy could be trusted without manually re-checking everything.",
+  lessons:
+    "Building VitalWatch end-to-end — data, model, API, container, tests, CI/CD — taught me that the model itself is often the easiest part of an ML system. Most of the real engineering work is in the pipeline around it: reproducibility, testing, and making sure the whole thing deploys reliably.",
+  links: {
+    repo: "https://github.com/Maryam19122005",
+    demo: "https://vitalwatch-sepsis-detection.onrender.com",
+  },
+  images: [
+    {
+      src: "/images/projects/vitalwatch-1.png",
+      alt: "VitalWatch clinical dashboard showing active ML models, inference latency, and MLOps pipeline flow.",
+    },
+  ],
+};
+
+export const projects: Project[] = [
+  {
+    slug: "studyswap",
+    index: "01",
+    name: "StudySwap",
+    tagline: "A smart study-spot sharing platform, built solo in a 24-hour Micathon.",
+    description:
+      "A console-based C++ application built during a competitive 24-hour Micathon to help students discover and share available study spaces on campus.",
+    achievements: [
+      "Designed a modular application using structures, arrays, functions, loops, and conditional statements to manage study spot availability.",
+      "Implemented a three-level Karma Reward System that encourages students to share available spots before leaving.",
+      "Displays location, remaining availability time, power outlet status, and noise level to help students choose the right spot.",
+      "Structured around reusable modules — shareSpot(), findSpot(), viewKarma(), showMenu() — for maintainability.",
+    ],
+    stack: ["C++", "Data Structures", "Arrays", "Functions", "Menu-Driven Architecture"],
+    status: "Live",
+    year: "2025",
+    links: {
+      repo: "https://github.com/Maryam19122005",
+      demo: "https://studyswap-3.onrender.com/",
+    },
+    images: [
+      {
+        src: "/images/projects/studyswap-1.png",
+        alt: "StudySwap 'Share a Spot' screen with location, timer, noise level, and karma reward call-to-action.",
+      },
+    ],
+  },
+  {
+    slug: "finguard",
+    index: "02",
+    name: "FinGuard",
+    tagline: "A personal finance management system for tracking spending and budgets.",
+    description:
+      "A finance management application enabling users to monitor expenses, budgets, and spending trends, with secure authentication and cloud-based storage.",
+    achievements: [
+      "Implemented secure authentication and cloud-based data storage using Firebase.",
+      "Designed an intuitive interface focused on improving personal financial awareness.",
+    ],
+    stack: ["Python", "Firebase"],
+    status: "Prototype",
+    year: "2025",
+    links: {
+      repo: "https://github.com/Maryam19122005",
+    },
+  },
+  {
+    slug: "ai-trading-backtester",
+    index: "03",
+    name: "AI Trading Backtester",
+    tagline: "A Python backtesting system for evaluating trading strategies against historical data.",
+    description:
+      "A trading strategy backtesting system built on historical financial data, with performance metrics to support data-driven investment decisions.",
+    achievements: [
+      "Implemented performance metrics to compare trading strategies across historical runs.",
+      "Built to support data-driven, evidence-based investment decision-making.",
+    ],
+    stack: ["Python", "Pandas", "NumPy"],
+    status: "Prototype",
+    year: "2024",
+    links: {
+      repo: "https://github.com/Maryam19122005",
+    },
+  },
+  {
+    slug: "smart-city-traffic-simulation",
+    index: "04",
+    name: "Smart City Traffic Simulation",
+    tagline: "An object-oriented simulation of urban traffic flow, built in C++.",
+    description:
+      "Simulates urban traffic flow using object-oriented programming, modeling vehicles, intersections, and traffic signals to demonstrate efficient traffic management strategies.",
+    achievements: [
+      "Modeled vehicles, intersections, and traffic signals as interacting C++ objects.",
+      "Demonstrated traffic management strategies through simulation rather than static analysis.",
+    ],
+    stack: ["C++", "Object-Oriented Programming"],
+    status: "Prototype",
+    year: "2024",
+    links: {
+      repo: "https://github.com/Maryam19122005",
+    },
+  },
+  {
+    slug: "plant-growth-monitoring",
+    index: "05",
+    name: "Plant Growth Monitoring System",
+    tagline: "An IoT-based system for intelligent plant care, built on Arduino.",
+    description:
+      "An IoT-based plant monitoring system using Arduino sensors to collect environmental data for intelligent plant care.",
+    achievements: [
+      "Monitored soil moisture, humidity, and temperature in real time.",
+      "Built on Arduino sensors to translate raw environmental data into care decisions.",
+    ],
+    stack: ["Arduino", "IoT", "C++"],
+    status: "Prototype",
+    year: "2024",
+    links: {
+      repo: "https://github.com/Maryam19122005",
+    },
+  },
+];

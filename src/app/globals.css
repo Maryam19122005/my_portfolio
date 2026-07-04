@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts — no runtime/build-time network fetch required */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* ==========================================================================
+   Design tokens
+   -----------------------------------------------------------------------
+   Palette: graphite-black base (not pure #000) with a warm off-white
+   foreground, a single "signal" indigo-blue accent, and a sparing mint
+   accent reserved for outcome/status pills. Mono face used for eyebrows,
+   tags and anything that reads like structured data (a nod to the
+   JSON-output pipelines Maryam actually builds).
+   ========================================================================== */
+
+:root {
+  --background: #fafaf8;
+  --surface: #ffffff;
+  --surface-2: #f2f2ee;
+  --border: #e6e6e1;
+  --border-strong: #d4d4cd;
+  --foreground: #131418;
+  --muted: #55575f;
+  --subtle: #85878e;
+  --accent: #4147d5;
+  --accent-foreground: #ffffff;
+  --accent-soft: #4147d514;
+  --accent-soft-strong: #4147d526;
+  --signal: #0f9d63;
+  --signal-soft: #0f9d6314;
+  --danger: #d5414c;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #08090c;
+  --surface: #0f1116;
+  --surface-2: #15171e;
+  --border: #23252d;
+  --border-strong: #2f323c;
+  --foreground: #f4f4f0;
+  --muted: #a3a5ad;
+  --subtle: #6c6e77;
+  --accent: #6c7bff;
+  --accent-foreground: #08090c;
+  --accent-soft: #6c7bff1f;
+  --accent-soft-strong: #6c7bff33;
+  --signal: #4ade95;
+  --signal-soft: #4ade9520;
+  --danger: #ff6b74;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-danger: var(--danger);
+
+  --font-display: "Inter Tight Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-feature-tabular {
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .grain-overlay {
+  opacity: 0.05;
+}
+
+/* ==========================================================================
+   Premium interaction utilities
+   ========================================================================== */
+
+/* Soft floating animation — used sparingly (hero portrait, decorative blobs) */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+/* Glow border — a static, elegant ring used behind key visuals */
+.glow-ring {
+  position: relative;
+}
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    var(--accent) 0deg,
+    transparent 90deg,
+    transparent 270deg,
+    var(--accent) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  animation: glow-rotate 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes glow-rotate {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Gradient border — subtle, static, used for premium cards on hover */
+.gradient-border {
+  position: relative;
+  background: var(--surface);
+}
+.gradient-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 55%, var(--signal) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.gradient-border:hover::after {
+  opacity: 1;
+}
+
+/* Decorative floating blobs — GPU-friendly (transform + opacity only) */
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -30px) scale(1.06); }
+}
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-28px, 24px) scale(1.08); }
+}
+.blob-a {
+  animation: blob-drift-a 16s ease-in-out infinite;
+}
+.blob-b {
+  animation: blob-drift-b 20s ease-in-out infinite;
+}
+
+/* Section divider — animated accent line drawn on scroll into view */
+.divider-line {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .glow-ring::before,
+  .blob-a,
+  .blob-b {
+    animation: none !important;
+  }
+}
+
