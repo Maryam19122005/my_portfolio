@@ -69,8 +69,35 @@ export const featuredProject = {
 
 export const projects: Project[] = [
   {
-    slug: "studyswap",
+    slug: "studyflow",
     index: "01",
+    name: "StudyFlow",
+    tagline: "A gamified academic task manager with AI-powered task parsing, built in a 2.5-hour hackathon.",
+    description:
+      "A full-stack productivity web app that turns assignments and deadlines into an RPG-style quest log, built solo-backend during a competitive 2.5-hour hackathon sprint. Combines a real task manager with XP, levels, streaks, and achievement badges, powered by a Gemini AI natural language parser.",
+    achievements: [
+      "Designed and implemented a Next.js backend API integrated with Google's Gemini AI to convert casual, unstructured task descriptions into structured data (title, subject, due date, priority).",
+      "Engineered retry logic and graceful error handling for reliable AI responses under production load, with an offline-first fallback system for uninterrupted usability.",
+      "Resolved cross-origin (CORS) configuration and multi-service deployment across two independently hosted environments (frontend and backend) on Vercel.",
+      "Collaborated in a two-person team using Git branching and pull requests to merge frontend and backend work under a hard time constraint.",
+    ],
+    stack: ["Next.js", "React", "Gemini AI", "TypeScript", "Vercel"],
+    status: "Live",
+    year: "2026",
+    links: {
+      repo: "https://github.com/Maryam19122005/study_flow",
+      demo: "https://ai-mind-reader-3keq.vercel.app",
+    },
+    images: [
+      {
+        src: "/images/projects/studyflow-1.png",
+        alt: "StudyFlow dashboard showing quest log, XP bar, and gamified task tracking.",
+      },
+    ],
+  },
+  {
+    slug: "studyswap",
+    index: "02",
     name: "StudySwap",
     tagline: "A smart study-spot sharing platform, built solo in a 24-hour Micathon.",
     description:
@@ -97,7 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: "finguard",
-    index: "02",
+    index: "03",
     name: "FinGuard",
     tagline: "A personal finance management system for tracking spending and budgets.",
     description:
@@ -115,7 +142,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-trading-backtester",
-    index: "03",
+    index: "04",
     name: "AI Trading Backtester",
     tagline: "A Python backtesting system for evaluating trading strategies against historical data.",
     description:
@@ -133,7 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-city-traffic-simulation",
-    index: "04",
+    index: "05",
     name: "Smart City Traffic Simulation",
     tagline: "An object-oriented simulation of urban traffic flow, built in C++.",
     description:
@@ -151,7 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "plant-growth-monitoring",
-    index: "05",
+    index: "06",
     name: "Plant Growth Monitoring System",
     tagline: "An IoT-based system for intelligent plant care, built on Arduino.",
     description:
