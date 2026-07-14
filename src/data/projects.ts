@@ -56,7 +56,7 @@ export const featuredProject = {
   lessons:
     "Building VitalWatch end-to-end — data, model, API, container, tests, CI/CD — taught me that the model itself is often the easiest part of an ML system. Most of the real engineering work is in the pipeline around it: reproducibility, testing, and making sure the whole thing deploys reliably.",
   links: {
-    repo: "https://github.com/Maryam19122005",
+    repo: "https://github.com/Maryam19122005/VitalWatch-Sepsis-Detection",
     demo: "https://vitalwatch-sepsis-detection.onrender.com",
   },
   images: [
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     status: "Live",
     year: "2025",
     links: {
-      repo: "https://github.com/Maryam19122005",
+      repo: "https://github.com/Maryam19122005/studyswap",
       demo: "https://studyswap-3.onrender.com/",
     },
     images: [
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     status: "Prototype",
     year: "2025",
     links: {
-      repo: "https://github.com/Maryam19122005",
+      repo: "https://github.com/Maryam19122005/FinGuard",
     },
   },
   {
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     status: "Prototype",
     year: "2024",
     links: {
-      repo: "https://github.com/Maryam19122005",
+      repo: "https://github.com/Maryam19122005/AI-Trading-Backtester",
     },
   },
   {
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     status: "Prototype",
     year: "2024",
     links: {
-      repo: "https://github.com/Maryam19122005",
+      repo: "https://github.com/Maryam19122005/Smart-City",
     },
   },
   {
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     status: "Prototype",
     year: "2024",
     links: {
-      repo: "https://github.com/Maryam19122005",
+      repo: "https://github.com/ZainJ5/Plant-Growth-and-Harvesting-Monitoring-System",
     },
   },
 ];
