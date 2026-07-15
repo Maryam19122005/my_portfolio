@@ -29,7 +29,7 @@ export const siteConfig = {
     github: "https://github.com/Maryam19122005",
     linkedin: "https://www.linkedin.com/in/maryam-sajjad-478399268",
   },
-  resumeUrl: "/resume-maryam-sajjad.pdf",
+  resumeUrl: "/images/resume-maryam-sajjad.pdf",
   location: "Topi, KPK, Pakistan",
   university: "Ghulam Ishaq Khan Institute (GIKI)",
   degree: "BS Artificial Intelligence",
