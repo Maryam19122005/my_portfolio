@@ -12,49 +12,48 @@
 /* ==========================================================================
    Design tokens
    -----------------------------------------------------------------------
-   Palette: soft caramel + dusty pink. A warm cream/caramel base with a
-   deep brown/charcoal foreground for readability, a muted dusty-rose
-   accent (in place of the previous indigo), and a caramel "signal" tone
-   reserved for outcome/status pills. Mono face used for eyebrows, tags
-   and anything that reads like structured data (a nod to the
-   JSON-output pipelines Maryam actually builds).
+   Palette: soft editorial rose. A warm ivory base, a deep plum-brown
+   foreground for crisp readability, a refined rose-mauve accent, and a
+   warm rose-gold "signal" tone reserved for outcome/status pills. Mono
+   face used for eyebrows, tags and anything that reads like structured
+   data (a nod to the JSON-output pipelines Maryam actually builds).
    ========================================================================== */
 
 :root {
-  --background: #fbf5ef;
-  --surface: #fffaf6;
-  --surface-2: #f5e9dd;
-  --border: #e9d9c8;
-  --border-strong: #d9c1a8;
-  --foreground: #2e2420;
-  --muted: #6c5c51;
-  --subtle: #9c897d;
-  --accent: #c17f6b;
+  --background: #fdf7f6;
+  --surface: #ffffff;
+  --surface-2: #f8ebe9;
+  --border: #f0dcda;
+  --border-strong: #e2bfbc;
+  --foreground: #34232c;
+  --muted: #715a63;
+  --subtle: #a68990;
+  --accent: #ad4f68;
   --accent-foreground: #ffffff;
-  --accent-soft: #c17f6b14;
-  --accent-soft-strong: #c17f6b26;
-  --signal: #b07a3e;
-  --signal-soft: #b07a3e16;
-  --danger: #c14a4f;
+  --accent-soft: #ad4f6814;
+  --accent-soft-strong: #ad4f6826;
+  --signal: #b8895a;
+  --signal-soft: #b8895a16;
+  --danger: #c1484f;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #1c1512;
-  --surface: #221b17;
-  --surface-2: #2a2119;
-  --border: #3b2e26;
-  --border-strong: #4c3b30;
-  --foreground: #f6ece2;
-  --muted: #c9b6a9;
-  --subtle: #977f73;
-  --accent: #dd9a82;
-  --accent-foreground: #1c1512;
-  --accent-soft: #dd9a821f;
-  --accent-soft-strong: #dd9a8233;
-  --signal: #e0af75;
-  --signal-soft: #e0af7520;
-  --danger: #ff8380;
+  --background: #1e1620;
+  --surface: #251c27;
+  --surface-2: #2d222f;
+  --border: #3c2c3a;
+  --border-strong: #4d3a49;
+  --foreground: #f7ecf1;
+  --muted: #cbb2bd;
+  --subtle: #967e8b;
+  --accent: #e78aa4;
+  --accent-foreground: #1e1620;
+  --accent-soft: #e78aa41f;
+  --accent-soft-strong: #e78aa433;
+  --signal: #dda976;
+  --signal-soft: #dda97620;
+  --danger: #ff8189;
 }
 
 @theme inline {

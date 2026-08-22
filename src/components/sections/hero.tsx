@@ -9,6 +9,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, Tag } from "@/components/ui/primitives";
 import { PipelineMotif } from "@/components/sections/pipeline-motif";
+import { HeroSparkles } from "@/components/sections/hero-sparkles";
 import { TypingRoles } from "@/components/sections/typing-roles";
 import { siteConfig } from "@/data/site";
 
@@ -161,6 +162,7 @@ export function Hero() {
           style={parallaxEnabled ? { x: imgX, y: imgY } : undefined}
           className="relative mx-auto w-full max-w-[280px] md:max-w-none"
         >
+          <HeroSparkles />
           <div className="animate-float">
             <div className="glow-ring relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-2xl shadow-accent/10">
               <Image

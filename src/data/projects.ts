@@ -88,7 +88,7 @@ export const projects: Project[] = [
     status: "Prototype",
     year: "2026",
     links: {
-      repo: "https://github.com/Maryam19122005/Cardio_Core/tree/ai-classification",
+      repo: "https://github.com/Maryam19122005/Cardio_Core",
     },
   },
   {
