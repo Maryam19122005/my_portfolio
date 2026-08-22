@@ -1,4 +1,4 @@
-import { Aperture, BrainCircuit, Code2, Megaphone, type LucideIcon } from "lucide-react";
+import { Aperture, BrainCircuit, Cloud, Code2, Megaphone, type LucideIcon } from "lucide-react";
 import { Eyebrow, Section } from "@/components/ui/primitives";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { TiltCard } from "@/components/ui/tilt-card";
@@ -9,6 +9,7 @@ const iconMap: Record<LeadershipItem["icon"], LucideIcon> = {
   "ai-frontier": BrainCircuit,
   spie: Aperture,
   chajao: Megaphone,
+  cncf: Cloud,
 };
 
 export function Leadership() {

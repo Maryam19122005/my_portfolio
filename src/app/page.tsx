@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Stats } from "@/components/sections/stats";
 import { FeaturedProject } from "@/components/sections/featured-project";
+import { Research } from "@/components/sections/research";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 import { Leadership } from "@/components/sections/leadership";
@@ -17,6 +18,7 @@ export default function Home() {
       <About />
       <Stats />
       <FeaturedProject />
+      <Research />
       <Projects />
       <Skills />
       <Leadership />

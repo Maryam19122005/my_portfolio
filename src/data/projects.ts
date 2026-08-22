@@ -69,8 +69,31 @@ export const featuredProject = {
 
 export const projects: Project[] = [
   {
-    slug: "studyflow",
+    slug: "cardiocore-mr",
     index: "01",
+    name: "CardioCore_MR",
+    tagline:
+      "A real heartbeat, pulled off an ECG/PCG sensor, turned into a beating 3D heart in mixed reality — Best Project Award, Erasmus+ CATCH_VR Summer Bootcamp 2026.",
+    description:
+      "CardioCore_MR combines ECG and PCG signals from an ESP32 sensor, processed through a Python AI pipeline, and rendered as a beating 3D heart in Meta Quest 3 mixed reality. Built by a 6-member team, 'Code Blooded', during the Erasmus+ CATCH_VR Summer Bootcamp 2026 at GIKI — one of four projects (out of the entire international bootcamp) to receive the Best Project Award.",
+    achievements: [
+      "Owned the AI/signal-processing layer: built R-peak detection, S1/S2 segmentation, rhythm classification, and murmur classification.",
+      "Implemented R-peak detection with neurokit2, correcting a bandpass filter mismatch (40 Hz vs. the 0.5–150 Hz range the model was trained on).",
+      "Built S1/S2 heart-sound segmentation using a Hilbert-transform envelope with prominence-based peak detection.",
+      "Trained a Random Forest rhythm classifier on the MIT-BIH Arrhythmia dataset (HRV features including RMSSD).",
+      "Trained a Random Forest murmur classifier on the CirCor DigiScope dataset, applying SMOTE to improve minority-class recall.",
+      "Integrated the AI output into the team's mixed-reality cardiac visualization system, and contributed to the pitch deck.",
+    ],
+    stack: ["Python", "neurokit2", "Scikit-learn", "ESP32", "Meta Quest 3", "Mixed Reality"],
+    status: "Prototype",
+    year: "2026",
+    links: {
+      repo: "https://github.com/Maryam19122005/Cardio_Core/tree/ai-classification",
+    },
+  },
+  {
+    slug: "studyflow",
+    index: "02",
     name: "StudyFlow",
     tagline: "A gamified academic task manager with AI-powered task parsing, built in a 2.5-hour hackathon.",
     description:
@@ -97,7 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "studyswap",
-    index: "02",
+    index: "03",
     name: "StudySwap",
     tagline: "A smart study-spot sharing platform, built solo in a 24-hour Micathon.",
     description:
@@ -124,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: "finguard",
-    index: "03",
+    index: "04",
     name: "FinGuard",
     tagline: "A personal finance management system for tracking spending and budgets.",
     description:
@@ -142,7 +165,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-trading-backtester",
-    index: "04",
+    index: "05",
     name: "AI Trading Backtester",
     tagline: "A Python backtesting system for evaluating trading strategies against historical data.",
     description:
@@ -160,7 +183,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-city-traffic-simulation",
-    index: "05",
+    index: "06",
     name: "Smart City Traffic Simulation",
     tagline: "An object-oriented simulation of urban traffic flow, built in C++.",
     description:
@@ -178,7 +201,7 @@ export const projects: Project[] = [
   },
   {
     slug: "plant-growth-monitoring",
-    index: "06",
+    index: "07",
     name: "Plant Growth Monitoring System",
     tagline: "An IoT-based system for intelligent plant care, built on Arduino.",
     description:

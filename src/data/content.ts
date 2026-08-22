@@ -47,10 +47,18 @@ export type LeadershipItem = {
   org: string;
   role: string;
   description: string;
-  icon: "gdgoc" | "ai-frontier" | "spie" | "chajao";
+  icon: "gdgoc" | "ai-frontier" | "spie" | "chajao" | "cncf";
 };
 
 export const leadership: LeadershipItem[] = [
+  {
+    key: "cncf",
+    org: "Cloud Native Computing Foundation (CNCF) Peshawar",
+    role: "Campus Ambassador",
+    description:
+      "Selected as a Campus Ambassador for the CNCF Peshawar community, supporting cloud-native community engagement, awareness, and student participation.",
+    icon: "cncf",
+  },
   {
     key: "gdgoc",
     org: "Google Developer Groups on Campus",
@@ -91,9 +99,34 @@ export type Certification = {
   issuer: string;
   type: string;
   description: string;
+  highlight?: boolean;
 };
 
 export const certifications: Certification[] = [
+  {
+    key: "catch-vr-award",
+    title: "Best Project Award — CardioCore_MR",
+    issuer: "Erasmus+ CATCH_VR Summer Bootcamp 2026, GIKI",
+    type: "Award",
+    description:
+      "Awarded to Code Blooded, a 6-member team, for CardioCore_MR — one of four projects recognized across the entire bootcamp. Owned the AI/signal-processing layer of the project.",
+    highlight: true,
+  },
+  {
+    key: "catch-vr-grad",
+    title: "Erasmus+ CATCH_VR Summer Bootcamp 2026",
+    issuer: "Ghulam Ishaq Khan Institute (GIKI), co-funded by the European Union",
+    type: "Certificate of Graduation",
+    description:
+      "Completed technical training on Immersive Technologies, IoT & Digital Twin, 3–20 August 2026.",
+  },
+  {
+    key: "digitech-2026",
+    title: "DIGITECH 2026",
+    issuer: "CECOS University Peshawar, Department of Computer Science",
+    type: "Certificate of Appreciation",
+    description: "Recognized for participation and demonstrated skills at DIGITECH 2026, 7 July 2026.",
+  },
   {
     key: "excel",
     title: "Introduction to Microsoft Excel",
@@ -166,8 +199,8 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { key: "icu-records", value: 790, suffix: "K+", label: "ICU Records Processed" },
-  { key: "projects", value: 6, suffix: "+", label: "Major Projects" },
-  { key: "leadership", value: 4, suffix: "+", label: "Leadership Roles" },
+  { key: "projects", value: 7, suffix: "+", label: "Major Projects" },
+  { key: "leadership", value: 5, suffix: "+", label: "Leadership Roles" },
   { key: "workshops", value: 3, suffix: "+", label: "Technical Workshops" },
   { key: "users", value: 20, suffix: "–30", label: "Users Onboarded" },
 ];
@@ -240,5 +273,40 @@ export const timeline: TimelineItem[] = [
     title: "Built VitalWatch",
     description:
       "Built a production-grade MLOps pipeline for ICU sepsis detection — 790,000+ records, FastAPI, Docker, PostgreSQL, CI/CD via GitHub Actions.",
+  },
+  {
+    key: "digitech-2026",
+    date: "2026",
+    title: "Participated in DIGITECH 2026",
+    description:
+      "Built StudyFlow with a teammate at CECOS University Peshawar's DIGITECH 2026 hackathon.",
+  },
+  {
+    key: "ich-research",
+    date: "2026",
+    title: "Joined ICH detection research team",
+    description:
+      "Began contributing to a research project benchmarking EfficientNet-B3 and ResNet-50 for intracranial hemorrhage detection on non-contrast CT — submitted to national conferences and under active refinement.",
+  },
+  {
+    key: "catch-vr-bootcamp",
+    date: "2026",
+    title: "Erasmus+ CATCH_VR Summer Bootcamp",
+    description:
+      "Completed technical training on Immersive Technologies, IoT & Digital Twin at GIKI, co-funded by the European Union, 3–20 August.",
+  },
+  {
+    key: "cardiocore-award",
+    date: "2026",
+    title: "Best Project Award — CardioCore_MR",
+    description:
+      "Owned the AI/signal-processing layer for CardioCore_MR — ECG/PCG-driven 3D beating heart in mixed reality — as part of team Code Blooded, one of four teams awarded Best Project at CATCH_VR.",
+  },
+  {
+    key: "cncf-ambassador",
+    date: "2026",
+    title: "Became CNCF Peshawar Campus Ambassador",
+    description:
+      "Selected as a Campus Ambassador for the Cloud Native Computing Foundation (CNCF) Peshawar community.",
   },
 ];
