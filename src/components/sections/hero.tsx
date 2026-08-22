@@ -72,7 +72,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-2xl text-balance font-display text-[12vw] font-semibold leading-[1.03] tracking-tight sm:text-5xl md:text-6xl"
           >
-            I build AI systems that ship — not stay in notebooks.
+            I build AI systems that <span className="text-gradient">ship</span> — not
+            stay in notebooks.
           </motion.h1>
 
           <motion.p
