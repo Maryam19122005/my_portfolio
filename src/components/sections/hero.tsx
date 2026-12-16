@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileDown, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AIGlobe } from "@/components/sections/ai-globe";
@@ -113,35 +113,27 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.48 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <MagneticAction>
-              <Button asChild size="lg" className="magnetic-action">
-                <Link href="#projects" data-magnetic>
-                  Explore Projects
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </MagneticAction>
-            <MagneticAction>
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                className="magnetic-action"
-                onClick={() => setTerminalOpen(true)}
-                data-magnetic
-              >
-                Launch Dev Terminal
-                <Terminal className="h-4 w-4" />
-              </Button>
-            </MagneticAction>
-            <MagneticAction>
-              <Button asChild variant="ghost" size="lg" className="magnetic-action">
-                <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer" data-magnetic>
-                  Resume
-                  <FileDown className="h-4 w-4" />
-                </a>
-              </Button>
-            </MagneticAction>
+            <Button asChild size="lg">
+              <Link href="#projects">
+                Explore Projects
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => setTerminalOpen(true)}
+            >
+              Launch Dev Terminal
+              <Terminal className="h-4 w-4" />
+            </Button>
+            <Button asChild variant="ghost" size="lg">
+              <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
+                Resume
+                <FileDown className="h-4 w-4" />
+              </a>
+            </Button>
           </motion.div>
         </div>
 
@@ -187,32 +179,5 @@ export function Hero() {
       </motion.div>
       <DevTerminal open={terminalOpen} onOpenChange={setTerminalOpen} />
     </section>
-  );
-}
-
-function MagneticAction({ children }: { children: React.ReactNode }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 240, damping: 18 });
-  const springY = useSpring(y, { stiffness: 240, damping: 18 });
-
-  function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - bounds.left - bounds.width / 2) * 0.12);
-    y.set((event.clientY - bounds.top - bounds.height / 2) * 0.18);
-  }
-
-  return (
-    <motion.div
-      onPointerMove={move}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-      style={{ x: springX, y: springY }}
-    >
-      {children}
-    </motion.div>
   );
 }

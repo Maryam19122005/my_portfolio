@@ -17,6 +17,7 @@ export default function Home() {
       <Hero />
       <About />
       <Stats />
+      <Growth />
       <FeaturedProject />
       <Research />
       <Projects />
@@ -24,7 +25,6 @@ export default function Home() {
       <Leadership />
       <Certifications />
       <Journey />
-      <Growth />
       <Contact />
     </>
   );

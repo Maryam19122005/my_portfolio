@@ -3,6 +3,7 @@ import { Eyebrow, Section, Tag } from "@/components/ui/primitives";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { achievements, currentlyLearning } from "@/data/content";
+import { PhobosAchievementSpotlight } from "@/components/sections/phobos-achievement-spotlight";
 
 export function Growth() {
   return (
@@ -15,6 +16,8 @@ export function Growth() {
           Achievements &amp; what’s next
         </h2>
       </Reveal>
+
+      <PhobosAchievementSpotlight />
 
       <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-3">
         <div className="lg:col-span-2">

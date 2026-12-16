@@ -204,6 +204,7 @@ export const stats: Stat[] = [
   { key: "leadership", value: 5, suffix: "+", label: "Leadership Roles" },
   { key: "workshops", value: 3, suffix: "+", label: "Technical Workshops" },
   { key: "users", value: 20, suffix: "–30", label: "Users Onboarded" },
+  { key: "space-apps-regional-place", value: 2, suffix: "nd", label: "Regional Position · NASA Space Apps 2026" },
 ];
 
 export type TimelineItem = {

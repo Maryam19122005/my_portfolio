@@ -51,7 +51,7 @@ export function Stats() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {stats.map((s, i) => (
             <motion.div
               key={s.key}

@@ -11,6 +11,11 @@ export type Project = {
   category?: string;
   featured?: boolean;
   visual?: "map";
+  award?: {
+    badge: string;
+    team: string;
+    achievementId: string;
+  };
   year: string;
   links: {
     repo?: string;
@@ -89,6 +94,11 @@ export const projects: Project[] = [
     status: "Live",
     category: "AI & Mixed Reality",
     featured: true,
+    award: {
+      badge: "NASA Space Apps 2026 · 2nd Regional Winner",
+      team: "Phobos Phantoms OG 7.66",
+      achievementId: "achievement-phobos-phantoms",
+    },
     year: "2026",
     links: {
       repo: "https://github.com/mahyda07/phobos-phantoms",

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, Trophy } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/primitives";
 import { ImageCarousel } from "@/components/ui/image-carousel";
@@ -15,10 +16,31 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <TiltCard className="group h-full">
       <motion.article
+        id={`project-${project.slug}`}
         whileHover={{ y: -6 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="gradient-border flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface"
+        className={`gradient-border flex h-full scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-border bg-surface ${project.award ? "award-shimmer" : ""}`}
       >
+        {project.award && (
+          <div className="relative z-[2] border-b border-border bg-surface-2/90 px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 font-mono text-[10px] font-medium text-signal sm:text-[11px]">
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                {project.award.badge}
+              </span>
+              <Link
+                href={`#${project.award.achievementId}`}
+                className="inline-flex items-center gap-1 font-mono text-[10px] text-muted transition-colors hover:text-accent"
+              >
+                Award details
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </div>
+            <p className="mt-2 font-mono text-[10px] text-muted">
+              Team: {project.award.team}
+            </p>
+          </div>
+        )}
         {hasImages && (
           <div className="relative">
             <ImageCarousel images={project.images!} className="rounded-none border-0 border-b border-border" />
