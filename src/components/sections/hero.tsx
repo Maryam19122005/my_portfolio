@@ -1,207 +1,218 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, FileDown, Mail, MessageCircle } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { ArrowDown, ArrowRight, FileDown, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Eyebrow, Tag } from "@/components/ui/primitives";
-import { PipelineMotif } from "@/components/sections/pipeline-motif";
-import { HeroSparkles } from "@/components/sections/hero-sparkles";
+import { AIGlobe } from "@/components/sections/ai-globe";
+import { DevTerminal } from "@/components/sections/dev-terminal";
+import { HeroParticles } from "@/components/sections/hero-particles";
 import { TypingRoles } from "@/components/sections/typing-roles";
 import { siteConfig } from "@/data/site";
 
+const headline = "I turn complex data into systems that think, scale, and save lives.";
+const headlineWords = headline.split(" ");
+const rotatingRoles = [
+  "Deep Learning Architectures",
+  "Autonomous Agentic AI Workflows",
+  "Real-Time ICU Surveillance Pipelines",
+  "From-Scratch Systems Engineering",
+];
+
 export function Hero() {
-  const [parallaxEnabled, setParallaxEnabled] = React.useState(false);
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const springX = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 });
-  const springY = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
-  const imgX = useTransform(springX, (v) => v * 14);
-  const imgY = useTransform(springY, (v) => v * 14);
-  const motifX = useTransform(springX, (v) => v * -8);
-  const motifY = useTransform(springY, (v) => v * -8);
-
-  React.useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    setParallaxEnabled(!reduced && !coarse);
-  }, []);
-
-  function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
-    if (!parallaxEnabled) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    px.set(((e.clientX - rect.left) / rect.width - 0.5) * 2);
-    py.set(((e.clientY - rect.top) / rect.height - 0.5) * 2);
-  }
-
-  function handlePointerLeave() {
-    px.set(0);
-    py.set(0);
-  }
+  const [terminalOpen, setTerminalOpen] = React.useState(false);
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="top"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden border-b border-border pt-36 pb-20 md:pt-44 md:pb-28"
+      className="relative isolate overflow-hidden border-b border-border pt-36 pb-20 md:pt-44 md:pb-28"
     >
-      <motion.div
-        style={parallaxEnabled ? { x: motifX, y: motifY } : undefined}
-        className="pointer-events-none absolute inset-x-0 top-0 h-full text-foreground opacity-70"
-      >
-        <PipelineMotif className="absolute right-[-14%] top-[4%] h-[340px] w-[820px] max-w-none opacity-[0.45] md:right-[-6%]" />
-      </motion.div>
+      <HeroParticles />
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-14 px-6 md:grid-cols-[1.3fr_0.7fr] md:items-center md:px-10">
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-[1.18fr_0.82fr] md:items-center md:gap-8 md:px-10">
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/75 px-3.5 py-2 font-mono text-[10px] tracking-[0.12em] text-accent sm:text-[11px]"
           >
-            <Eyebrow>{siteConfig.name}</Eyebrow>
+            <span className="text-signal" aria-hidden>●</span>
+            AVAILABLE FOR ML, DEEP LEARNING &amp; AI SYSTEMS ROLES
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-2xl text-balance font-display text-[12vw] font-semibold leading-[1.03] tracking-tight sm:text-5xl md:text-6xl"
+            className="mt-7 max-w-3xl text-balance font-display text-[11vw] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl md:text-[3.5rem] xl:text-6xl"
           >
-            I build AI systems that <span className="text-gradient">ship</span> — not
-            stay in notebooks.
+            <span className="sr-only">{headline}</span>
+            {headlineWords.map((word, wordIndex) => {
+              const priorCharacterCount = headlineWords
+                .slice(0, wordIndex)
+                .reduce((count, item) => count + item.length, wordIndex);
+              return (
+                <React.Fragment key={`${word}-${wordIndex}`}>
+                  <span className="inline-block whitespace-nowrap" aria-hidden="true">
+                    {Array.from(word).map((character, characterIndex) => {
+                      const index = priorCharacterCount + characterIndex;
+                      return (
+                        <motion.span
+                          key={`${character}-${index}`}
+                          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.45,
+                            delay: reducedMotion ? 0 : 0.08 + index * 0.014,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="hero-headline-char"
+                        >
+                          {character}
+                        </motion.span>
+                      );
+                    })}
+                  </span>
+                  {wordIndex < headlineWords.length - 1 ? " " : null}
+                </React.Fragment>
+              );
+            })}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-lg text-muted md:text-xl"
+            transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-7 text-[15px] leading-relaxed text-foreground sm:text-lg"
           >
-            <span>{siteConfig.name} —</span>
-            <TypingRoles roles={siteConfig.roles} />
+            {siteConfig.name} — AI Engineer · Deep Learning Practitioner · Systems Builder
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 max-w-xl text-balance text-[15px] leading-relaxed text-muted md:text-base"
+            transition={{ duration: 0.6, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed text-muted md:text-[15px]"
           >
-            {siteConfig.degree} candidate at {siteConfig.university} ({siteConfig.year}).
-            Most recently built VitalWatch — a production-grade MLOps pipeline for ICU
-            sepsis detection — end to end: data, model, API, container, tests, and
-            CI/CD.
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">Currently building</span>
+            <TypingRoles roles={rotatingRoles} />
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 max-w-2xl text-balance text-[14px] leading-[1.8] text-muted md:text-[15px]"
           >
-            <Button asChild size="lg">
-              <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
-                Download résumé
-                <FileDown className="h-4 w-4" />
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={siteConfig.socials.github} target="_blank" rel="noreferrer">
-                <GithubIcon className="h-4 w-4" />
-                View GitHub
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={siteConfig.socials.linkedin} target="_blank" rel="noreferrer">
-                <LinkedinIcon className="h-4 w-4" />
-                LinkedIn
-              </a>
-            </Button>
+            Undergraduate AI Engineer at GIKI with a strong foundation in end-to-end machine learning, now advancing deep into Deep Learning architectures and next-generation Agentic AI systems. Obsessed with first-principles engineering—building scalable models and full-stack software from the ground up, without shortcuts.
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 flex flex-wrap items-center gap-3"
-          >
-            <Button asChild variant="ghost" size="sm">
-              <Link href="#contact">
-                <MessageCircle className="h-3.5 w-3.5" />
-                Contact me
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <a href={`mailto:${siteConfig.email}`}>
-                <Mail className="h-3.5 w-3.5" />
-                Email me
-              </a>
-            </Button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-10 flex flex-wrap items-center gap-2.5"
+            transition={{ duration: 0.6, delay: 0.48 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <Tag tone="accent">AI / ML Pipelines</Tag>
-            <Tag tone="signal">MLOps</Tag>
-            <Tag>Python · C++ · FastAPI</Tag>
+            <MagneticAction>
+              <Button asChild size="lg" className="magnetic-action">
+                <Link href="#projects" data-magnetic>
+                  Explore Projects
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </MagneticAction>
+            <MagneticAction>
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                className="magnetic-action"
+                onClick={() => setTerminalOpen(true)}
+                data-magnetic
+              >
+                Launch Dev Terminal
+                <Terminal className="h-4 w-4" />
+              </Button>
+            </MagneticAction>
+            <MagneticAction>
+              <Button asChild variant="ghost" size="lg" className="magnetic-action">
+                <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer" data-magnetic>
+                  Resume
+                  <FileDown className="h-4 w-4" />
+                </a>
+              </Button>
+            </MagneticAction>
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          style={parallaxEnabled ? { x: imgX, y: imgY } : undefined}
-          className="relative mx-auto w-full max-w-[280px] md:max-w-none"
+          className="relative mx-auto w-full max-w-[360px] md:max-w-none"
         >
-          <HeroSparkles />
           <div className="animate-float">
-            <div className="glow-ring relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-2xl shadow-accent/10">
-              <Image
-                src="/images/profile.jpg"
-                alt="Maryam Sajjad — Artificial Intelligence undergraduate at GIKI."
-                fill
-                priority
-                className="object-cover"
-                sizes="(min-width: 768px) 320px, 280px"
-              />
-            </div>
+            <AIGlobe />
           </div>
-          <div className="absolute -bottom-4 -left-4 rounded-2xl border border-border bg-surface px-4 py-3 font-mono text-[12px] text-muted shadow-lg backdrop-blur-md">
-            <span className="text-signal">●</span> Open to internships
+          <div className="absolute left-2 top-[18%] rounded-lg border border-border bg-surface/90 px-3 py-2 font-mono text-[10px] leading-relaxed text-muted backdrop-blur">
+            <span className="text-accent">SYS / 01</span><br />
+            Adaptive intelligence
+          </div>
+          <div className="absolute bottom-[18%] right-0 rounded-lg border border-border bg-surface/90 px-3 py-2 font-mono text-[10px] leading-relaxed text-muted backdrop-blur">
+            <span className="text-accent">STATUS</span><br />
+            Systems online
           </div>
         </motion.div>
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={reducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.8 }}
         className="relative mx-auto mt-16 flex w-full max-w-6xl justify-center px-6 md:px-10"
       >
         <Link
-          href="#featured-project"
+          href="#projects"
           className="flex flex-col items-center gap-2 font-mono text-[12px] text-subtle transition-colors hover:text-accent"
-          aria-label="Scroll down to see featured project"
+          aria-label="Scroll down to explore projects"
         >
-          Scroll to explore
+          Explore the work
           <motion.span
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
+            transition={reducedMotion ? undefined : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
           >
             <ArrowDown className="h-4 w-4" strokeWidth={1.75} />
           </motion.span>
         </Link>
       </motion.div>
+      <DevTerminal open={terminalOpen} onOpenChange={setTerminalOpen} />
     </section>
+  );
+}
+
+function MagneticAction({ children }: { children: React.ReactNode }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 240, damping: 18 });
+  const springY = useSpring(y, { stiffness: 240, damping: 18 });
+
+  function move(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    x.set((event.clientX - bounds.left - bounds.width / 2) * 0.12);
+    y.set((event.clientY - bounds.top - bounds.height / 2) * 0.18);
+  }
+
+  return (
+    <motion.div
+      onPointerMove={move}
+      onPointerLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+      style={{ x: springX, y: springY }}
+    >
+      {children}
+    </motion.div>
   );
 }

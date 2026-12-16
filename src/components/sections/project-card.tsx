@@ -6,6 +6,7 @@ import { GithubIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/primitives";
 import { ImageCarousel } from "@/components/ui/image-carousel";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { MapPreview } from "@/components/sections/map-preview";
 import type { Project } from "@/data/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -29,6 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </div>
           </div>
         )}
+        {project.visual === "map" && <MapPreview />}
 
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-start justify-between gap-3">
@@ -39,9 +41,10 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
 
           {!hasImages && (
-            <div className="mt-1.5 flex items-center gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[11px] text-subtle">{project.index}</span>
-              <StatusPill status={project.status} />
+              <StatusPill status={project.status} label={project.statusLabel} />
+              {project.category && <Tag className="text-[10px]">{project.category}</Tag>}
             </div>
           )}
 
@@ -94,17 +97,18 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function StatusPill({ status }: { status: Project["status"] }) {
+function StatusPill({ status, label }: { status: Project["status"]; label?: string }) {
   const toneMap = {
     Live: "text-signal border-signal/30 bg-signal-soft",
     Prototype: "text-muted border-border-strong bg-surface-2",
+    "Local Build": "text-accent border-accent/30 bg-accent-soft",
   } as const;
 
   return (
     <span
       className={`rounded-full border px-2.5 py-1 font-mono text-[11px] backdrop-blur-md ${toneMap[status]}`}
     >
-      {status}
+      {label ?? status}
     </span>
   );
 }

@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -13,7 +12,7 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Featured", href: "#featured-project" },
   { label: "Research", href: "#research" },
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Leadership", href: "#leadership" },
   { label: "Certifications", href: "#certifications" },
@@ -77,7 +76,6 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <ThemeToggle />
             <Button asChild size="sm">
               <Link href="#contact">
                 Contact
@@ -87,7 +85,6 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
-            <ThemeToggle />
             <Button
               variant="ghost"
               size="icon"

@@ -9,52 +9,28 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
-/* ==========================================================================
-   Design tokens
-   -----------------------------------------------------------------------
-   Palette: bold editorial rose. A warm ivory base, a rich plum
-   foreground for crisp readability, a vivid raspberry-rose accent, and a
-   warm gold "signal" tone reserved for outcome/status pills — a bolder,
-   more eye-catching pairing than a flat pastel. Mono face used for
-   eyebrows, tags and anything that reads like structured data (a nod to
-   the JSON-output pipelines Maryam actually builds).
-   ========================================================================== */
-
 :root {
-  --background: #fdf6f3;
-  --surface: #ffffff;
-  --surface-2: #fbe6ee;
-  --border: #f3d2de;
-  --border-strong: #e8a9c0;
-  --foreground: #34162a;
-  --muted: #7a4a63;
-  --subtle: #b1809a;
-  --accent: #d6336c;
-  --accent-foreground: #ffffff;
-  --accent-soft: #d6336c14;
-  --accent-soft-strong: #d6336c26;
-  --signal: #d6952f;
-  --signal-soft: #d6952f18;
-  --danger: #d6284a;
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --surface: #121212;
+  --surface-2: #161616;
+  --border: rgba(201, 168, 76, 0.18);
+  --border-strong: rgba(201, 168, 76, 0.34);
+  --foreground: #f5f2eb;
+  --muted: #9a958a;
+  --subtle: #726d63;
+  --accent: #c9a84c;
+  --accent-foreground: #0a0a0a;
+  --accent-soft: rgba(201, 168, 76, 0.12);
+  --accent-soft-strong: rgba(201, 168, 76, 0.2);
+  --signal: #e2c779;
+  --signal-soft: rgba(226, 199, 121, 0.12);
+  --danger: #d97b70;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #1a0f16;
-  --surface: #221420;
-  --surface-2: #2b1a27;
-  --border: #3d2436;
-  --border-strong: #4f2f47;
-  --foreground: #fbe9f1;
-  --muted: #d3a8bf;
-  --subtle: #9c7189;
-  --accent: #ff6f9c;
-  --accent-foreground: #1a0f16;
-  --accent-soft: #ff6f9c1f;
-  --accent-soft-strong: #ff6f9c33;
-  --signal: #ffc069;
-  --signal-soft: #ffc06920;
-  --danger: #ff6b74;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -111,6 +87,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -151,12 +128,12 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #161616;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: #c9a84c;
   border-radius: 999px;
-  border: 2px solid var(--background);
+  border: 2px solid #161616;
 }
 
 .text-balance {
@@ -167,33 +144,10 @@ body {
   font-feature-settings: "tnum" 1, "cv05" 1;
 }
 
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.dark .grain-overlay {
-  opacity: 0.05;
-}
-
-/* ==========================================================================
-   Premium interaction utilities
-   ========================================================================== */
-
-/* Gradient text — used sparingly to highlight one key word/phrase */
 .text-gradient {
-  background: linear-gradient(120deg, var(--accent) 10%, var(--signal) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
-/* Soft floating animation — used sparingly (hero portrait, decorative blobs) */
 @keyframes float-soft {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-14px); }
@@ -202,7 +156,6 @@ body {
   animation: float-soft 6s ease-in-out infinite;
 }
 
-/* Glow border — a static, elegant ring used behind key visuals */
 .glow-ring {
   position: relative;
 }
@@ -211,33 +164,10 @@ body {
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--glow-angle, 0deg),
-    var(--accent) 0deg,
-    transparent 90deg,
-    transparent 270deg,
-    var(--accent) 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.55;
-  animation: glow-rotate 8s linear infinite;
+  border: 1px solid var(--border-strong);
   pointer-events: none;
 }
-@keyframes glow-rotate {
-  to {
-    --glow-angle: 360deg;
-  }
-}
-@property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
 
-/* Gradient border — subtle, static, used for premium cards on hover */
 .gradient-border {
   position: relative;
   background: var(--surface);
@@ -247,11 +177,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--accent) 0%, transparent 55%, var(--signal) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  border: 1px solid var(--accent);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -260,7 +186,6 @@ body {
   opacity: 1;
 }
 
-/* Decorative floating blobs — GPU-friendly (transform + opacity only) */
 .blob {
   position: absolute;
   border-radius: 999px;
@@ -289,11 +214,44 @@ body {
   transform-origin: left;
 }
 
+.hero-headline-char {
+  display: inline-block;
+  white-space: pre;
+}
+
+.skill-float {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+.magnetic-action {
+  box-shadow: 0 0 0 rgba(201, 168, 76, 0);
+}
+.magnetic-action:hover {
+  box-shadow: 0 0 24px rgba(201, 168, 76, 0.12);
+}
+
+.terminal-scrollbar {
+  scrollbar-color: #c9a84c #161616;
+  scrollbar-width: thin;
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+body.custom-cursor-active input {
+  cursor: text;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
-  .glow-ring::before,
   .blob-a,
-  .blob-b {
+  .blob-b,
+  .skill-float {
     animation: none !important;
   }
 }

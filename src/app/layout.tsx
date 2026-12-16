@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { LoadingScreen } from "@/components/layout/loading-screen";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -48,8 +49,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#08090c" },
+    { media: "(prefers-color-scheme: light)", color: "#0A0A0A" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
 };
 
@@ -86,9 +87,9 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>
-          <div className="grain-overlay" />
           <LoadingScreen />
           <ScrollProgress />
+          <MagneticCursor />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 const footerLinks = [
   { label: "About", href: "#about" },
   { label: "Featured", href: "#featured-project" },
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Leadership", href: "#leadership" },
   { label: "Certifications", href: "#certifications" },
@@ -14,8 +14,6 @@ const footerLinks = [
 ];
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="border-t border-border">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 md:px-10">
@@ -74,9 +72,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 font-mono text-[12px] text-subtle md:flex-row md:items-center">
-          <p>© {year} {siteConfig.name}. Built from scratch, not a template.</p>
-          <p>Next.js · TypeScript · Tailwind CSS</p>
+        <div className="mt-16 border-t border-border pt-8">
+          <div className="flex flex-col items-start justify-between gap-3 text-[13px] text-muted md:flex-row md:items-center">
+            <p>© 2026 {siteConfig.name}. All rights reserved.</p>
+            <p className="font-mono text-[12px] text-subtle">Next.js · TypeScript · Tailwind CSS</p>
+          </div>
+          <p className="mt-4 border-t border-border/70 pt-4 text-xs leading-relaxed text-muted">
+            Privacy Notice: This portfolio operates with zero third-party trackers, cookies, or behavioral analytics.
+          </p>
         </div>
       </div>
     </footer>

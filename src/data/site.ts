@@ -1,15 +1,14 @@
 export const siteConfig = {
   name: "Maryam Sajjad",
   roles: [
-    "Artificial Intelligence Undergraduate",
-    "Python Developer",
-    "Machine Learning Enthusiast",
-    "Future AI Engineer",
+    "AI Engineer",
+    "Deep Learning Practitioner",
+    "Systems Builder",
   ],
-  role: "AI Undergraduate & Python Developer",
-  title: "Maryam Sajjad — AI Undergraduate & Python Developer",
+  role: "AI Engineer · Deep Learning Practitioner · Systems Builder",
+  title: "Maryam Sajjad — AI Engineer & Systems Builder",
   description:
-    "Maryam Sajjad is a BS Artificial Intelligence undergraduate at GIKI building production-grade ML systems — from VitalWatch, an MLOps sepsis-detection pipeline trained on 790K+ ICU records, to community tools built in 24-hour hackathons.",
+    "Undergraduate AI Engineer at GIKI building machine learning systems, deep learning architectures, and full-stack software from first principles.",
   url: "https://maryamsajjad.dev",
   keywords: [
     "Maryam Sajjad",

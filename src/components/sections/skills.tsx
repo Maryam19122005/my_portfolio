@@ -25,8 +25,14 @@ export function Skills() {
                 {group.description}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <Tag key={item}>{item}</Tag>
+                {group.items.map((item, index) => (
+                  <span
+                    key={item}
+                    className="skill-float"
+                    style={{ animationDelay: `${(index % 5) * 0.35}s` }}
+                  >
+                    <Tag className="transition-colors hover:border-accent/50 hover:text-accent">{item}</Tag>
+                  </span>
                 ))}
               </div>
             </div>

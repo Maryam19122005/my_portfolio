@@ -7,28 +7,29 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    key: "languages",
-    label: "Languages",
-    description: "Core languages used across ML, backend, and systems work.",
-    items: ["Python", "C++", "SQL", "HTML/CSS"],
-  },
-  {
-    key: "libraries",
+    key: "machine-learning",
     label: "Machine Learning",
-    description: "The applied ML stack behind VitalWatch and my other model work.",
+    description: "Applied modeling, data preparation, and model evaluation.",
     items: ["Scikit-learn", "Pandas", "NumPy", "XGBoost"],
   },
   {
-    key: "backend",
-    label: "Backend & Databases",
-    description: "How the applications I build actually serve and store data.",
-    items: ["FastAPI", "Streamlit", "PostgreSQL", "Firebase"],
+    key: "deep-learning",
+    label: "Deep Learning",
+    description: "Neural model work, including a U-Net terrain hazard model.",
+    items: ["PyTorch", "U-Net", "Computer Vision", "Model Evaluation"],
   },
   {
-    key: "tools",
-    label: "Tools & Platforms",
-    description: "How the work gets built, containerized, and shipped.",
-    items: ["Git", "GitHub", "Docker", "GitHub Actions", "Render", "VS Code", "Figma"],
+    key: "agentic-systems",
+    label: "Agentic AI & Systems",
+    description:
+      "Exploring agentic AI alongside hands-on scheduling, graph, and dispatch systems.",
+    items: ["Python", "C++", "Discrete-Event Scheduling", "Graph Algorithms", "AI Agent Workshops"],
+  },
+  {
+    key: "full-stack-devops",
+    label: "Full-Stack & DevOps",
+    description: "Application, API, database, and deployment tools used across projects.",
+    items: ["Next.js", "TypeScript", "FastAPI", "Node.js", "SQLite", "PostgreSQL", "Docker", "GitHub Actions"],
   },
 ];
 
@@ -199,7 +200,7 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { key: "icu-records", value: 790, suffix: "K+", label: "ICU Records Processed" },
-  { key: "projects", value: 7, suffix: "+", label: "Major Projects" },
+  { key: "projects", value: 12, suffix: "+", label: "Projects in Portfolio" },
   { key: "leadership", value: 5, suffix: "+", label: "Leadership Roles" },
   { key: "workshops", value: 3, suffix: "+", label: "Technical Workshops" },
   { key: "users", value: 20, suffix: "–30", label: "Users Onboarded" },

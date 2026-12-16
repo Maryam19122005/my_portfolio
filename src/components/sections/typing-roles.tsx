@@ -26,7 +26,11 @@ export function TypingRoles({ roles }: { roles: string[] }) {
   }
 
   return (
-    <span className="relative inline-flex h-[1.4em] items-center overflow-hidden align-bottom">
+    <span
+      className="relative inline-flex h-[1.4em] items-center overflow-hidden align-bottom"
+      aria-live="polite"
+      aria-atomic="true"
+    >
       <AnimatePresence mode="wait">
         <motion.span
           key={roles[index]}
